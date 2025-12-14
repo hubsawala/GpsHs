@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener{
         swipeRefreshLayout.setOnRefreshListener(() ->{
             swipeRefreshLayout.setRefreshing(false);
             checkConnection();
-            mapDisplay();
+            mapLoaded();
         });
         swipeRefreshLayout.setColorSchemeColors(Color.YELLOW);
 
@@ -122,7 +122,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener{
             requestPermissions(new String[] {Manifest.permission.INTERNET}, MY_PERMISSION_INTERNET);
         }
         checkConnection();
-        mapDisplay();
+        mapLoaded();
     }
 
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -161,7 +161,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener{
         }
     }
 
-    public void mapDisplay(){
+    public void mapLoaded(){
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.INTERNET) != PackageManager.PERMISSION_GRANTED) {
             Log.d(TAG, "Couldn't load map");
             return;
@@ -200,7 +200,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener{
             bestprovider.setText("Best provider:" + bp);
             longitude.setText("Longitude:" + location.getLongitude());
             latitude.setText("Latitude:" + location.getLatitude());
-            archivalData.setText("Measurments readings:\n\n");
+            archivalData.setText("Measurments readings:\n\n"  + location.getLongitude() + " " + location.getLatitude() + "\n");
             Log.d("GPSA", bp+" "+location.getLongitude()+" "+location.getLatitude());
 
             locationManager.requestLocationUpdates(
